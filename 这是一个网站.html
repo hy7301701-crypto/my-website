@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="它没有宏大的使命，只是认真地证明：自己确实是一个网站。">
+  <title>这是一个网站</title>
+  <style>
+    :root {
+      --ink: #151515;
+      --paper: #f8f2e6;
+      --accent: #ff4f28;
+      --yellow: #ffd84d;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    button { color: inherit; font: inherit; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    .site {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 15%, rgba(255, 216, 77, .72) 0 9%, transparent 9.2%),
+        linear-gradient(115deg, transparent 0 72%, rgba(21, 21, 21, .04) 72% 72.25%, transparent 72.25%),
+        var(--paper);
+    }
+    .site::before {
+      position: absolute;
+      right: -9vw;
+      bottom: -22vw;
+      width: 47vw;
+      height: 47vw;
+      min-width: 420px;
+      min-height: 420px;
+      content: "";
+      border: clamp(38px, 6vw, 92px) solid var(--accent);
+      border-radius: 50%;
+    }
+    .noise {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .13;
+      background-image: radial-gradient(rgba(21, 21, 21, .65) .65px, transparent .7px);
+      background-size: 4px 4px;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 86px;
+      padding: 0 clamp(24px, 5vw, 80px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      font-family: "Arial Black", Arial, sans-serif;
+      font-size: 15px;
+      letter-spacing: .08em;
+      cursor: pointer;
+    }
+    .brand-dot {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--ink);
+      border-radius: 50% 50% 46% 54%;
+      background: var(--accent);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .status-pill {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 9px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: rgba(248, 242, 230, .82);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-light {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #35a854;
+      box-shadow: 0 0 0 3px rgba(53, 168, 84, .18);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      width: min(calc(100% - 48px), 1160px);
+      margin: 0 auto;
+      padding-top: clamp(66px, 11vh, 128px);
+    }
+    .eyebrow {
+      margin: 0 0 24px;
+      font-family: "Courier New", monospace;
+      font-size: clamp(11px, 1.2vw, 14px);
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .jelly-title {
+      display: flex;
+      width: fit-content;
+      margin: 0;
+      font-family: "Arial Black", "PingFang SC", sans-serif;
+      font-size: clamp(62px, 11.4vw, 170px);
+      font-weight: 950;
+      letter-spacing: -.09em;
+      line-height: .92;
+      cursor: default;
+    }
+    .jelly-letter {
+      display: inline-block;
+      transform-origin: 50% 100%;
+      transition: transform 240ms cubic-bezier(.18, .89, .32, 1.4), color 280ms ease;
+      will-change: transform;
+    }
+    .jelly-letter:nth-child(3), .jelly-letter:nth-child(6) { color: var(--accent); }
+    .intro {
+      max-width: 540px;
+      margin: 38px 0 30px;
+      font-size: clamp(17px, 1.55vw, 23px);
+      line-height: 1.65;
+    }
+    .verify-button {
+      display: inline-flex;
+      gap: 32px;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 250px;
+      padding: 16px 18px 16px 22px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      box-shadow: 6px 6px 0 var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .verify-button:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+    .verify-button:active { transform: translate(6px, 6px); box-shadow: none; }
+    .arrow {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    .fact-card {
+      position: absolute;
+      right: clamp(38px, 7vw, 110px);
+      bottom: clamp(76px, 10vh, 112px);
+      z-index: 2;
+      width: min(280px, 26vw);
+      transform: rotate(2deg);
+      border: 2px solid var(--ink);
+      background: rgba(248, 242, 230, .92);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .fact-card > p {
+      margin: 0;
+      padding: 13px 16px;
+      border-bottom: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .fact-card dl { margin: 0; padding: 8px 16px 12px; }
+    .fact-card dl > div {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(21, 21, 21, .45);
+      font-size: 13px;
+    }
+    .fact-card dl > div:last-child { border-bottom: 0; }
+    .fact-card dt { color: #6e665b; }
+    .fact-card dd { margin: 0; font-weight: 800; }
+
+    .footer {
+      position: absolute;
+      right: clamp(24px, 5vw, 80px);
+      bottom: 22px;
+      left: clamp(24px, 5vw, 80px);
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .secret-hint { opacity: .58; }
+
+    .pet {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 15;
+      width: 76px;
+      height: 76px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      will-change: transform;
+    }
+    .pet-body {
+      position: absolute;
+      inset: 0;
+      display: block;
+      border: 2px solid var(--ink);
+      border-radius: 46% 54% 48% 52% / 55% 46% 54% 45%;
+      background: var(--accent);
+      box-shadow: 5px 5px 0 var(--ink);
+      animation: petFloat 2.1s ease-in-out infinite;
+    }
+    .pet-body::before, .pet-body::after {
+      position: absolute;
+      top: -8px;
+      width: 22px;
+      height: 25px;
+      content: "";
+      border: 2px solid var(--ink);
+      background: var(--accent);
+      transform: rotate(35deg);
+    }
+    .pet-body::before { left: 5px; border-radius: 18px 3px 12px 5px; }
+    .pet-body::after { right: 5px; border-radius: 3px 18px 5px 12px; transform: rotate(-35deg); }
+    .eye {
+      position: absolute;
+      z-index: 2;
+      top: 27px;
+      width: 7px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .eye-left { left: 23px; }
+    .eye-right { right: 23px; }
+    .pet-smile {
+      position: absolute;
+      z-index: 2;
+      bottom: 18px;
+      left: 50%;
+      width: 18px;
+      height: 8px;
+      transform: translateX(-50%);
+      border-bottom: 2px solid var(--ink);
+      border-radius: 50%;
+    }
+    .speech {
+      position: absolute;
+      right: 58px;
+      bottom: 66px;
+      width: max-content;
+      max-width: 220px;
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 12px 12px 2px 12px;
+      background: white;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .pet:hover .speech, .pet:focus-visible .speech, .speech.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      padding: 24px;
+      place-items: center;
+      background: rgba(21, 21, 21, .56);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 180ms ease-out;
+    }
+    .confirmation-card {
+      position: relative;
+      width: min(100%, 520px);
+      padding: 42px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+    .modal-kicker {
+      margin: 0 0 18px;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+    .confirmation-card h2 {
+      max-width: 390px;
+      margin: 0;
+      font-family: "Arial Black", "PingFang SC", sans-serif;
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.08;
+    }
+    .confirmation-card > p:not(.modal-kicker) {
+      max-width: 360px;
+      margin: 22px 0 30px;
+      color: #625b52;
+      line-height: 1.7;
+    }
+    .confirmation-card > button, .egg-message button {
+      padding: 11px 18px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stamp {
+      position: absolute;
+      top: 34px;
+      right: -18px;
+      padding: 9px 28px;
+      transform: rotate(13deg);
+      border: 4px double var(--accent);
+      color: var(--accent);
+      font-family: "Arial Black", sans-serif;
+      font-size: 20px;
+      letter-spacing: .15em;
+    }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .egg-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      display: flex;
+      width: min(430px, calc(100% - 40px));
+      padding: 34px;
+      transform: translate(-50%, -50%) rotate(-2deg);
+      border: 3px solid var(--ink);
+      background: var(--yellow);
+      box-shadow: 12px 12px 0 var(--ink);
+      flex-direction: column;
+      pointer-events: auto;
+    }
+    .egg-message span {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .egg-message strong {
+      margin: 10px 0 24px;
+      font-family: "Arial Black", "PingFang SC", sans-serif;
+      font-size: clamp(32px, 7vw, 54px);
+      line-height: 1;
+    }
+    .egg-message button { align-self: flex-start; background: var(--paper); }
+    .confetti {
+      position: absolute;
+      top: -30px;
+      width: 12px;
+      height: 22px;
+      animation: confettiFall 3s linear infinite;
+    }
+    .egg-mode .jelly-letter:nth-child(odd) { color: var(--accent); }
+    .egg-mode .jelly-letter:nth-child(even) { color: var(--ink); }
+
+    @keyframes blink { 50% { opacity: .4; } }
+    @keyframes petFloat { 50% { transform: translateY(-5px) rotate(2deg); } }
+    @keyframes fadeIn { from { opacity: 0; } }
+    @keyframes confettiFall {
+      from { transform: translateY(-8vh) rotate(0); }
+      to { transform: translateY(112vh) rotate(680deg); }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { height: 72px; }
+      .hero { width: min(calc(100% - 36px), 620px); padding-top: 15vh; }
+      .jelly-title { max-width: 96vw; font-size: clamp(49px, 15.2vw, 94px); flex-wrap: wrap; }
+      .intro { margin-top: 30px; }
+      .fact-card { display: none; }
+      .footer { bottom: 16px; }
+      .secret-hint { display: none; }
+      .pet { width: 64px; height: 64px; }
+      .eye { top: 23px; }
+      .eye-left { left: 20px; }
+      .eye-right { right: 20px; }
+      .pet-smile { bottom: 15px; }
+      .speech { right: 48px; bottom: 58px; }
+      .confirmation-card { padding: 34px 26px; }
+      .stamp { top: 20px; right: -25px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="site" id="site">
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <button class="brand" id="brand" aria-label="网站标志，连续点击或许会发生什么">
+        <span class="brand-dot"></span><span>WEBSITE®</span>
+      </button>
+      <div class="status-pill"><span class="status-light"></span>正常营业中</div>
+    </header>
+
+    <section class="hero" aria-labelledby="site-title">
+      <p class="eyebrow">01 / 一个非常明确的首页</p>
+      <h1 id="site-title" class="jelly-title" aria-label="这是一个网站">
+        <span class="jelly-letter" aria-hidden="true">这</span>
+        <span class="jelly-letter" aria-hidden="true">是</span>
+        <span class="jelly-letter" aria-hidden="true">一</span>
+        <span class="jelly-letter" aria-hidden="true">个</span>
+        <span class="jelly-letter" aria-hidden="true">网</span>
+        <span class="jelly-letter" aria-hidden="true">站</span>
+      </h1>
+      <p class="intro">它没有宏大的使命，也暂时不改变世界。<br>它只是认真地证明：自己确实存在。</p>
+      <button class="verify-button" id="verify">
+        <span>请确认网站身份</span><span class="arrow" aria-hidden="true">↗</span>
+      </button>
+    </section>
+
+    <aside class="fact-card" aria-label="网站档案">
+      <p>网站档案</p>
+      <dl>
+        <div><dt>类型</dt><dd>网站</dd></div>
+        <div><dt>内容</dt><dd>这是一个网站</dd></div>
+        <div><dt>可信度</dt><dd>99.9%</dd></div>
+      </dl>
+    </aside>
+
+    <footer class="footer">
+      <span>© 2026 这是一个网站</span>
+      <span class="secret-hint">提示：老游戏玩家更容易发现秘密</span>
+    </footer>
+
+    <button class="pet" id="pet" aria-label="和网站管理员聊聊">
+      <span class="speech" id="speech" role="status">你好，我是网站管理员。</span>
+      <span class="pet-body" aria-hidden="true">
+        <span class="eye eye-left"></span><span class="eye eye-right"></span><span class="pet-smile"></span>
+      </span>
+    </button>
+
+    <div class="modal-backdrop" id="modal" role="presentation" hidden>
+      <section class="confirmation-card" role="dialog" aria-modal="true" aria-labelledby="confirmation-title">
+        <div class="stamp" aria-hidden="true">已确认</div>
+        <p class="modal-kicker">网站身份鉴定中心</p>
+        <h2 id="confirmation-title">确认完毕，这确实是一个网站。</h2>
+        <p>经严格检查，标题、按钮和一些没必要的小动画均已到位。</p>
+        <button id="close-modal">我知道了</button>
+      </section>
+    </div>
+
+    <div class="celebration" id="celebration" aria-live="polite" hidden>
+      <div class="egg-message">
+        <span>隐藏成就已解锁</span>
+        <strong>网站里的另一个网站</strong>
+        <button id="close-egg">收起彩蛋</button>
+      </div>
+      <div id="confetti"></div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const site = document.getElementById('site');
+      const title = document.getElementById('site-title');
+      const letters = Array.from(document.querySelectorAll('.jelly-letter'));
+      const pet = document.getElementById('pet');
+      const speech = document.getElementById('speech');
+      const modal = document.getElementById('modal');
+      const celebration = document.getElementById('celebration');
+      const confettiLayer = document.getElementById('confetti');
+      const secret = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+      const petLines = ['我负责跟着你。', '别担心，这是正规网站。', '你移动，我就移动。', '听说这里藏着一个彩蛋。'];
+      const colors = ['#ff4f28', '#ffd84d', '#151515', '#f8f2e6'];
+      let secretProgress = 0;
+      let petLine = 0;
+      let logoTaps = 0;
+      let speechTimer;
+      let targetX = innerWidth * .82;
+      let targetY = innerHeight * .72;
+      let currentX = targetX;
+      let currentY = targetY;
+
+      function animatePet() {
+        currentX += (targetX - currentX) * .13;
+        currentY += (targetY - currentY) * .13;
+        pet.style.transform = `translate3d(${currentX - 38}px, ${currentY - 38}px, 0)`;
+        requestAnimationFrame(animatePet);
+      }
+
+      function showSpeech(text) {
+        speech.textContent = text;
+        speech.classList.add('show');
+        clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => speech.classList.remove('show'), 1800);
+      }
+
+      function showEgg(message) {
+        site.classList.add('egg-mode');
+        celebration.hidden = false;
+        showSpeech(message);
+        confettiLayer.replaceChildren();
+        for (let index = 0; index < 44; index += 1) {
+          const piece = document.createElement('i');
+          piece.className = 'confetti';
+          piece.style.left = `${(index * 37) % 100}%`;
+          piece.style.animationDelay = `${(index % 11) * -.17}s`;
+          piece.style.animationDuration = `${2.8 + (index % 7) * .22}s`;
+          piece.style.background = colors[index % colors.length];
+          confettiLayer.appendChild(piece);
+        }
+      }
+
+      addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'touch') {
+          targetX = Math.min(innerWidth - 42, Math.max(42, event.clientX + 52));
+          targetY = Math.min(innerHeight - 42, Math.max(42, event.clientY + 46));
+        }
+      }, { passive: true });
+
+      title.addEventListener('pointermove', (event) => {
+        letters.forEach((letter, index) => {
+          const rect = letter.getBoundingClientRect();
+          const dx = event.clientX - (rect.left + rect.width / 2);
+          const dy = event.clientY - (rect.top + rect.height / 2);
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const pull = Math.max(0, 1 - distance / 175);
+          const direction = dx === 0 ? 0 : -dx / Math.abs(dx);
+          letter.style.transform = `translate(${direction * pull * 8}px, ${-pull * 18}px) rotate(${direction * pull * 5}deg) scale(${1 + pull * .16}, ${1 - pull * .05})`;
+          letter.style.transitionDelay = `${index * 7}ms`;
+        });
+      });
+      title.addEventListener('pointerleave', () => letters.forEach(letter => { letter.style.transform = ''; }));
+
+      document.getElementById('verify').addEventListener('click', () => { modal.hidden = false; });
+      document.getElementById('close-modal').addEventListener('click', () => { modal.hidden = true; });
+      modal.addEventListener('click', (event) => { if (event.target === modal) modal.hidden = true; });
+
+      pet.addEventListener('click', () => {
+        petLine = (petLine + 1) % petLines.length;
+        showSpeech(petLines[petLine]);
+      });
+
+      document.getElementById('brand').addEventListener('click', () => {
+        logoTaps += 1;
+        if (logoTaps >= 6) {
+          logoTaps = 0;
+          showEgg('手机端彩蛋也被你找到了！');
+        }
+      });
+
+      document.getElementById('close-egg').addEventListener('click', () => {
+        celebration.hidden = true;
+        site.classList.remove('egg-mode');
+      });
+
+      addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          modal.hidden = true;
+          celebration.hidden = true;
+          site.classList.remove('egg-mode');
+        }
+        const actual = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (actual === secret[secretProgress]) {
+          secretProgress += 1;
+          if (secretProgress === secret.length) {
+            secretProgress = 0;
+            showEgg('彩蛋找到啦！你很懂老游戏。');
+          }
+        } else {
+          secretProgress = actual === secret[0] ? 1 : 0;
+        }
+      });
+
+      requestAnimationFrame(animatePet);
+    })();
+  </script>
+</body>
+</html>
